@@ -82,7 +82,10 @@ export default function JobTracker() {
       setShowAdd(false)
       setForm(emptyForm)
       toast.success('Application added!')
-    } catch { toast.error('Failed to add application') }
+    } catch (err) {
+  console.log(err.response?.data || err.message);
+  toast.error(err.response?.data?.message || 'Failed to add application')
+}
     finally { setSubmitting(false) }
   }
 
