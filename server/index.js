@@ -10,12 +10,24 @@ const app = express()
 
 // Middleware
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'https://nextstep-ai-nine.vercel.app'
-  ],
+  origin: function (origin, callback) {
+    const allowedOrigins = [
+      'http://localhost:5173',
+      'https://nextstep-ai-nine.vercel.app'
+    ];
+
+    // allow requests with no origin (like Postman)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
-}))
+}));
+app.options('*', cors());
 app.use(express.json({ limit: '10mb' }))
 app.use(express.urlencoded({ extended: true }))
 
