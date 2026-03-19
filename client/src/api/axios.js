@@ -1,12 +1,11 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${import.meta.env.VITE_API_URL}/api`,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 5000, // 5 second timeout to trigger offline fallback faster
+  timeout: 5000,
 })
 
-// Helper to check if the server is unreachable
 api.isServerDown = (err) => {
   return !err.response || [502, 503, 504].includes(err.response.status);
 }
